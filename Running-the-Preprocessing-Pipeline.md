@@ -19,5 +19,3 @@ pymethyl-preprocess batch_deploy_preprocess -h # runs the preprocessing command 
 pymethyl-preprocess combine_methylation_arrays -h # combines and merges the resulting objects
 ```
 Commands to preprocess batches of these IDATs in parallel. See the help documentation for more detail.
-
-The output is a .pkl file, which stands for a Python pickle file. This filetype is much akin to the .RData file one would get from saving R data, and saves python objects that can be loaded. Saved in this file is a python dictionary, with keys **pheno** and **beta**, which saves a phenotype pandas data frame and a beta dataframe respectively. In both data frames, samples make up the rows/indices, and CpGs make up the beta matrix columns, different covariates and sample info make up the phenotype dataframe. These two dataframes are used to construct a MethylationArray object.
