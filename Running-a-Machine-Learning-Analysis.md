@@ -68,7 +68,23 @@ output_data=train_methyl_array.pheno.groupby('Cluster')['Age'].agg([np.mean,len]
 |         7 | 36.3333 |     6 |
 |         8 | 25.4074 |    27 |
 
-After an unsupervised analysis, we may want to try something more supervised and actually predict age in the other two sets. This can be accomplished either by setting up your own pipeline with the convenient data setup, or by calling the general_machine_learning part of the package. Officially, functionality can be accessed on the command line using the **pymethyl-basic-ml** command and (-h) for help in running:
+After an unsupervised analysis, we may want to try something more supervised and actually predict age in the other two sets. This can be accomplished either by setting up your own pipeline with the convenient data setup, or by calling the general_machine_learning part of the package. Officially, functionality can be accessed on the command line using the **pymethyl-basic-ml** command and (-h) for help in running. I'll illustrate how to run the module but leave it as a task for the user to run:
 ```
+from sklearn.ensemble import RandomForestRegressor
+from sklearn.metrics import r2_score
 
+y_pred = {}
+scores={}
+model=MachineLearning(RandomForestRegressor,options={})
+model.fit(train_methyl_array,val_methyl_array,'Age')
+y_pred['train']=model.predict(train_methyl_array)
+y_pred['val']=model.predict(val_methyl_array)
+y_pred['test']=model.predict(test_methyl_array)
+
+scores['train']=r2_score(train_methyl_array.pheno['Age'],y_pred['train'])
+scores['val']=r2_score(val_methyl_array.pheno['Age'],y_pred['val'])
+scores['test']=r2_score(test_methyl_array.pheno['Age'],y_pred['test'])
+scores
 ```
+A reminder that this is a severely limited dataset, and limiting to only 100 UMAP components. With the right data and right model, even utilizing all of the CpGs, predictive accuracy should skyrocket. One could also concatenate the validation data to the training data and train using cross validation. The machine learning module adds the convenience of being able to input a MethylationArray object and run hyperparameter scans. Feature requests are welcome.
+
