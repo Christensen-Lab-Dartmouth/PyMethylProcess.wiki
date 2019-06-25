@@ -8,3 +8,5 @@ The goal of this Wiki is to provide more in depth examples other than those prov
 3. Setting up and running traditional methylation analyses (cell-type deconvolution and age estimation).
 4. Setting up and running machine learning analyses after the completion of the initial preprocessing. (UMAP and HDBSCAN, Random Forest, Imbalanced Learning, and Bayesian Hyperparameter Scans)  
 5. Finding important CpG contributions for these models using the Gini Index.  
+
+We are going to largely focus on this dataset: GSE87571
