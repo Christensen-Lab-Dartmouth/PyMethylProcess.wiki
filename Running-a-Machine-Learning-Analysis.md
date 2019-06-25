@@ -46,4 +46,29 @@ train_predicted_clusters = model.fit_predict(train_methyl_array.beta.astype(np.f
 reduce_plot(train_methyl_array.beta, train_methyl_array.pheno['Age'].values,'Age')
 reduce_plot(train_methyl_array.beta, train_predicted_clusters,'Cluster')
 ```
+![Age](https://user-images.githubusercontent.com/19698023/60130209-cdfdd900-9764-11e9-8a12-c1d2099db27b.png)
+![Cluster](https://user-images.githubusercontent.com/19698023/60130208-cdfdd900-9764-11e9-9230-6620eff63b9a.png)
 
+It's easy to see some correspondence between age and cluster. In HDBSCAN, we would want to filter out the data with the -1 cluster labels in future predictions. Some sets of ages appear to correspond to a particular cluster.
+```
+train_methyl_array.pheno['Cluster']=train_predicted_clusters
+output_data=train_methyl_array.pheno.groupby('Cluster')['Age'].agg([np.mean,len])
+```
+
+|   Cluster |    mean |   n |
+|----------:|--------:|------:|
+|        -1 | 50.8971 |    68 |
+|         0 | 43.5    |    10 |
+|         1 | 55.3529 |    17 |
+|         2 | 56      |     8 |
+|         3 | 72.4286 |     7 |
+|         4 | 55.375  |     8 |
+|         5 | 58.75   |     8 |
+|         6 | 59.2353 |    17 |
+|         7 | 36.3333 |     6 |
+|         8 | 25.4074 |    27 |
+
+After an unsupervised analysis, we may want to try something more supervised and actually predict age in the other two sets. This can be accomplished either by setting up your own pipeline with the convenient data setup, or by calling the general_machine_learning part of the package. Officially, functionality can be accessed on the command line using the **pymethyl-basic-ml** command and (-h) for help in running:
+```
+
+```
