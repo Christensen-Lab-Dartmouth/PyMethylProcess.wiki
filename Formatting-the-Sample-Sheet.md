@@ -28,14 +28,15 @@ pymethyl-preprocess meffil_encode -is geo_idats/samplesheet.csv -os geo_idats/sa
 ```
 
 Now we can look at what we've generated:
-**geo_idats/samplesheet.csv**
-   |  Basename                                |  AccNum      |  disease  |  Age  |  Sex     |  Tissue
----|------------------------------------------|--------------|-----------|-------|----------|-------------
-0  |  geo_idats/GSM2333901_9370847096_R05C02  |  GSM2333901  |  normal   |  72   |  Male    |  whole blood
-1  |  geo_idats/GSM2333902_9376538120_R06C01  |  GSM2333902  |  normal   |  55   |  Male    |  whole blood
-2  |  geo_idats/GSM2333903_7766148053_R06C02  |  GSM2333903  |  normal   |  23   |  Male    |  whole blood
-3  |  geo_idats/GSM2333904_7766148077_R04C02  |  GSM2333904  |  normal   |  86   |  Male    |  whole blood
-4  |  geo_idats/GSM2333905_9370847096_R06C02  |  GSM2333905  |  normal   |  74   |  Male    |  whole blood
-5  |  geo_idats/GSM2333906_7766148116_R01C02  |  GSM2333906  |  normal   |  76   |  Female  |  whole blood
+**geo_idats/samplesheet.csv**   
+
+|    | Basename                               | AccNum     | disease   |   Age | Sex    | Tissue      |
+|---:|:---------------------------------------|:-----------|:----------|------:|:-------|:------------|
+|  0 | geo_idats/GSM2333901_9370847096_R05C02 | GSM2333901 | normal    |    72 | Male   | whole blood |
+|  1 | geo_idats/GSM2333902_9376538120_R06C01 | GSM2333902 | normal    |    55 | Male   | whole blood |
+|  2 | geo_idats/GSM2333903_7766148053_R06C02 | GSM2333903 | normal    |    23 | Male   | whole blood |
+|  3 | geo_idats/GSM2333904_7766148077_R04C02 | GSM2333904 | normal    |    86 | Male   | whole blood |
+|  4 | geo_idats/GSM2333905_9370847096_R06C02 | GSM2333905 | normal    |    74 | Male   | whole blood |
+|  5 | geo_idats/GSM2333906_7766148116_R01C02 | GSM2333906 | normal    |    76 | Female | whole blood |
 
 Looks good to me.
