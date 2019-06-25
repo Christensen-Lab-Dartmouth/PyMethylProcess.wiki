@@ -88,3 +88,14 @@ scores
 ```
 A reminder that this is a severely limited dataset, and limiting to only 100 UMAP components. With the right data and right model, even utilizing all of the CpGs, predictive accuracy should skyrocket. One could also concatenate the validation data to the training data and train using cross validation. The machine learning module adds the convenience of being able to input a MethylationArray object and run hyperparameter scans. Feature requests are welcome.
 
+We can also get Gini Indexes that label how important each UMAP embedding was to the prediction. If we did away with the UMAP embedding layer and ran the model in the same manner, we'd get this value for each CpG.
+```
+data=pd.DataFrame(model.model.feature_importances_,columns=['Importance'])
+data=data.sort_values('Importance').iloc[::-1]
+data['sample']=np.arange(len(data.index))
+
+plt.figure(figsize=(5,5))
+sns.barplot('sample','Importance',data=data)
+plt.axis('off')
+```
+![gini_index](https://user-images.githubusercontent.com/19698023/60133792-1bca0f80-976c-11e9-8031-8b1da23fb9b1.png)
