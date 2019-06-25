@@ -98,4 +98,5 @@ plt.figure(figsize=(5,5))
 sns.barplot('sample','Importance',data=data)
 plt.axis('off')
 ```
+Here's what I found when running the model (again, tuning hyperparameters via some grid search or hyperparameter optimization method may be essential, maximizing validation set's score): 
 ![gini_index](https://user-images.githubusercontent.com/19698023/60133792-1bca0f80-976c-11e9-8031-8b1da23fb9b1.png)
