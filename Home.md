@@ -1,6 +1,6 @@
 Welcome to PyMethylProcess!
 
-Levy,J.J. et al. (2019) PyMethylProcess - highly parallelized preprocessing for DNA methylation array data. bioRxiv, 604496.
+Levy,J.J. et al. (2019) PyMethylProcess - convenient high-throughput preprocessing workflow for DNA methylation data. Bioinformatics.
 
 The goal of this Wiki is to provide more in depth examples other than those provided in ./example_scripts. Particularly, we're going to focus on a few items of interest:
 1. Setting up and running an preprocessing analysis, explaining the command line tools and expected outputs along the way.  
